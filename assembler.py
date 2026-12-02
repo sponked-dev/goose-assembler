@@ -18,6 +18,7 @@ keyboard_layout = 'en_US'
 print_delay = 10
 key_delay = 50
 combo_delay = 50
+button_pin = 0
 
 shutil.rmtree(fr'{script_directory}\code', ignore_errors=True)
 Path(fr'{script_directory}\code').mkdir(exist_ok=True)
@@ -27,6 +28,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                  'int usb_hid_poll_interval = 1;\n'
                  'void setup() {\n'
                 f'\tKeyboard.begin(KeyboardLayout_{keyboard_layout});\n'
+                f'\tpinMode({button_pin}, INPUT_PULLUP);\n'
                  '\twhile (!USB.HIDReady()) {delay(1);}')
     line_index = 0
     remblock = False
@@ -78,6 +80,8 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                     case 'repeatend':
                         tabs -= 1
                         output.write(f'\n{"\t" * tabs}}}')
+                    case 'waitforbutton':
+                        output.write(f'\n{"\t" * tabs}while (digitalRead({button_pin})) {{delay(1);}}')
                     case _:
                         script.close()
                         output.close()
