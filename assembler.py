@@ -43,7 +43,8 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                 elif in_comment == None:
                     new_line += char
             else:
-                new_line += char
+                if in_comment == None:
+                    new_line += char
         line = new_line[::-1].strip()
         if line == '':
             pass
