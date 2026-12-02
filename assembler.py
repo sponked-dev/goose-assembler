@@ -40,11 +40,11 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                     in_comment = True
                 elif in_comment:
                     in_comment = None
-                elif incomment == None:
+                elif in_comment == None:
                     new_line += char
             else:
                 new_line += char
-        line = reversed(new_line).strip()
+        line = new_line[::-1].strip()
         if line == '':
             pass
         else:
@@ -76,6 +76,8 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                 case 'delay':
                     output.write(f'\n\tdelay({args});')
                 case _:
+                    script.close()
+                    output.close()
                     shutil.rmtree(fr'{script_directory}\code', ignore_errors=True)
                     print(f'Error on line {line_index}')
                     print(f'\t{line}')
