@@ -29,6 +29,19 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                  '\twhile (!USB.HIDReady()) {delay(1);}')
     for line in script:
         line = line.strip()
+        in_comment = False
+        new_line = ''
+        for char in reversed(line):
+            if char == ';':
+                if not in_comment:
+                    in_comment = True
+                elif in_comment:
+                    in_comment = None
+                elif incomment == None:
+                    new_line += char
+            else:
+                new_line += char
+        line = reversed(new_line).strip()
         args = line.partition(' ')[2]
         match line.split()[0].lower():
             case 'write' | 'print':
