@@ -73,7 +73,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                     case 'remblock':
                         remblock = True
                     case 'repeat':
-                        output.write(f'\n{"\t" * tabs}for (int i = 0; i < {int(args) - 1}; i++) {{')
+                        output.write(f'\n{"\t" * tabs}for (int i = 0; i < {args}; i++) {{')
                         tabs += 1
                     case 'repeatend':
                         tabs -= 1
