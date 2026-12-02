@@ -59,7 +59,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                     case 'release':
                         output.write(f'\n{"\t" * tabs}Keyboard.release({key(args)});')
                     case 'releaseall':
-                        output.write('\n{"\t" * tabs}Keyboard.releaseAll();')
+                        output.write(f'\n{"\t" * tabs}Keyboard.releaseAll();')
                     case 'combo':
                         args = args.split()
                         for item in args:
