@@ -76,6 +76,8 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                     output.write('\n\tKeyboard.releaseAll();')
                 case 'delay':
                     output.write(f'\n\tdelay({args});')
+                case 'rem' | 'reminder':
+                    pass
                 case _:
                     script.close()
                     output.close()
