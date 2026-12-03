@@ -67,7 +67,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         for item in args:
                             output.write(f'\n{"\t" * tabs}Keyboard.press({key(item)});'
                                          f'\n{"\t" * tabs}delay({combo_delay});')
-                        output.write('\n{"\t" * tabs}Keyboard.releaseAll();')
+                        output.write(f'\n{"\t" * tabs}Keyboard.releaseAll();')
                     case 'delay':
                         output.write(f'\n{"\t" * tabs}delay({args});')
                     case 'rem' | 'reminder':
