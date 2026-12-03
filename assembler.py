@@ -42,7 +42,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
             args = line.partition(' ')[2]
             command = line.split()[0].lower()
             if remblock:
-                if command == 'endrem':
+                if command == 'endrem' or command == 'remend':
                     remblock = False
             else:
                 match command:
@@ -70,14 +70,14 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         output.write(f'\n{"\t" * tabs}Keyboard.releaseAll();')
                     case 'delay':
                         output.write(f'\n{"\t" * tabs}delay({args});')
-                    case 'rem' | 'reminder':
+                    case 'rem':
                         pass
                     case 'remblock':
                         remblock = True
                     case 'repeat':
                         output.write(f'\n{"\t" * tabs}for (int i = 0; i < {args}; i++) {{')
                         tabs += 1
-                    case 'repeatend':
+                    case 'endrepeat' | 'repeatend':
                         tabs -= 1
                         output.write(f'\n{"\t" * tabs}}}')
                     case 'waitforbutton':
