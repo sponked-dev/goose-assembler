@@ -14,7 +14,7 @@ def escape(string):
     return string.replace('"', '\\"')
 
 script_directory = Path(__file__).resolve().parent
-keyboard_layout = 'da_DK'
+keyboard_layout = 'en_US'
 print_delay = 10
 key_delay = 50
 combo_delay = 50
