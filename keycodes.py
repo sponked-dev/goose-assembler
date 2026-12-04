@@ -49,5 +49,11 @@ keycodes = {
     'end': 'KEY_END',
     'pgdn': 'KEY_PAGE_DOWN',
     'pgdown': 'KEY_PAGE_DOWN',
-    'pagedown': 'KEY_PAGE_DOWN'
+    'pagedown': 'KEY_PAGE_DOWN',
+    'enter': 'KEY_RETURN',
+    'return': 'KEY_RETURN',
+    'tab': 'KEY_TAB',
+    'backspace': 'KEY_BACKSPACE',
+    'esc': 'KEY_ESCAPE',
+    'escape': 'KEY_ESCAPE'
 }

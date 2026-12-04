@@ -101,6 +101,8 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         output.write(f'\n{"\t" * tabs}}}')
                     case 'waitforbutton':
                         output.write(f'\n{"\t" * tabs}while (digitalRead({button_pin})) {{delay(1);}}')
+                    case 'layout':
+                        keyboard_layout = args
                     case _:
                         if not remblock:
                             script.close()
