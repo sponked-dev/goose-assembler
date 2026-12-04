@@ -87,11 +87,11 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         output.write(f'\n{"\t" * tabs}Keyboard.releaseAll();')
                     case 'delay':
                         output.write(f'\n{"\t" * tabs}delay({args});')
-                    case 'rem':
+                    case 'rem' | '//':
                         pass
-                    case 'remblock':
+                    case 'remblock' | '/*':
                         remblock = True
-                    case 'endrem' | 'remend':
+                    case 'endrem' | 'remend' | '*/':
                         remblock = False
                     case 'repeat':
                         output.write(f'\n{"\t" * tabs}for (int i = 0; i < {args}; i++) {{')
