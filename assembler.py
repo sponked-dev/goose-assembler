@@ -46,7 +46,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
             else:
                 args = args.partition('//')[0].strip()
             if remblock:
-                if command == 'endrem' or command == 'remend':
+                if command == 'endrem' or command == 'remend' or command == '*/':
                     remblock = False
             else:
                 match command:
@@ -78,8 +78,6 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         pass
                     case 'remblock' | '/*':
                         remblock = True
-                    case 'endrem' | 'remend' | '*/':
-                        remblock = False
                     case 'repeat':
                         output.write(f'\n{"\t" * tabs}for (int i = 0; i < {args}; i++) {{')
                         tabs += 1
@@ -91,14 +89,13 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                     case 'layout':
                         keyboard_layout = args
                     case _:
-                        if not remblock:
-                            script.close()
-                            output.close()
-                            shutil.rmtree(fr'{script_directory}\code', ignore_errors=True)
-                            print(f'Error on line {line_index}')
-                            print(f'\t{line}')
-                            print(f'\t{"^" * len(command)}')
-                            print(f'Unknown command: {command}\n')
-                            input('Press enter to exit')
-                            sys.exit()
+                        script.close()
+                        output.close()
+                        shutil.rmtree(fr'{script_directory}\code', ignore_errors=True)
+                        print(f'Error on line {line_index}')
+                        print(f'\t{line}')
+                        print(f'\t{"^" * len(command)}')
+                        print(f'Unknown command: {command}\n')
+                        input('Press enter to exit')
+                        sys.exit()
     output.write('\n} void loop() {}')
