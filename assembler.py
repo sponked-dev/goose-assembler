@@ -9,7 +9,7 @@ def key(key):
     else:
         return f"'{key}'"
 
-def escape(string):
+def string(string):
     string = string.replace('\\', '\\\\')
     return string.replace('"', '\\"')
 
@@ -51,13 +51,13 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
             else:
                 match command:
                     case 'write' | 'print' | 'type':
-                        output.write(f'\n{"\t" * tabs}Keyboard.print("{escape(args)}");')
+                        output.write(f'\n{"\t" * tabs}Keyboard.print("{string(args)}");')
                     case 'enter' | 'println' | 'writeln' | 'typeln':
-                        output.write(f'\n{"\t" * tabs}Keyboard.println("{escape(args)}");')
+                        output.write(f'\n{"\t" * tabs}Keyboard.println("{string(args)}");')
                     case 'writeslow' | 'printslow' | 'typeslow':
-                        output.write(f'\n{"\t" * tabs}Keyboard.printslow({print_delay}, "{escape(args)}");')
+                        output.write(f'\n{"\t" * tabs}Keyboard.printslow({print_delay}, "{string(args)}");')
                     case 'enterslow' | 'printslowln' | 'printlnslow' | 'writeslowln' | 'writelnslow' | 'typeslowln' | 'typelnslow':
-                        output.write(f'\n{"\t" * tabs}Keyboard.printslowln({print_delay}, "{escape(args)}");')
+                        output.write(f'\n{"\t" * tabs}Keyboard.printslowln({print_delay}, "{string(args)}");')
                     case 'key':
                         output.write(f'\n{"\t" * tabs}Keyboard.write({key(args)}, {key_delay});')
                     case 'press':
