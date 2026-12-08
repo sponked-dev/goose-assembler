@@ -31,8 +31,6 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                 f'\tpinMode({button_pin}, INPUT_PULLUP);\n'
                  '\twhile (!USB.HIDReady()) {delay(1);}')
     line_index = 0
-    quoted = False
-    last_quote = 0
     remblock = False
     tabs = 1
     for line in script:
@@ -43,21 +41,10 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
         else:
             args = line.partition(' ')[2]
             command = line.split()[0].lower()
-            try:
-                if args[0] == '"':
-                    quoted = True
-                    for i, char in enumerate(args):
-                        if char == '"':
-                            last_quote = i
-                if not quoted:
-                    for i, char in enumerate(args):
-                        if char == '/' and args[i + 1] == '/':
-                            args = args[0:i].strip()
-                            break
-                else:
-                    args = args[1:last_quote]
-            except:
-                pass
+            if args.startswith('"'):
+                args = args[1:args.rfind('"')]
+            else:
+                args = args.partition('//')[0].strip()
             if remblock:
                 if command == 'endrem' or command == 'remend':
                     remblock = False
