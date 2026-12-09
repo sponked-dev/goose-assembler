@@ -23,6 +23,14 @@ button_pin = 0
 shutil.rmtree(fr'{script_directory}\code', ignore_errors=True)
 Path(fr'{script_directory}\code').mkdir(exist_ok=True)
 with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_directory}\code\code.ino', 'w') as output:
+    for line in script:
+        args = line.partition(' ')[2]
+        command = line.split()[0].lower()
+        match command:
+            case 'layout':
+                keyboard_layout = args
+            case _:
+                break
     output.write('#include <Keyboard.h>\n'
                  '#include <USB.h>\n'
                  'int usb_hid_poll_interval = 1;\n'
@@ -74,7 +82,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         output.write(f'\n{"\t" * tabs}Keyboard.releaseAll();')
                     case 'delay':
                         output.write(f'\n{"\t" * tabs}delay({args});')
-                    case 'rem' | '//':
+                    case 'rem' | '//' | 'layout':
                         pass
                     case 'remblock' | '/*':
                         remblock = True
@@ -86,8 +94,6 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
                         output.write(f'\n{"\t" * tabs}}}')
                     case 'waitforbutton':
                         output.write(f'\n{"\t" * tabs}while (digitalRead({button_pin})) {{delay(1);}}')
-                    case 'layout':
-                        keyboard_layout = args
                     case _:
                         script.close()
                         output.close()
