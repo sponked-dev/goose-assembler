@@ -22,13 +22,13 @@ button_pin = 0
 
 shutil.rmtree(fr'{script_directory}\code', ignore_errors=True)
 Path(fr'{script_directory}\code').mkdir(exist_ok=True)
-with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_directory}\code\code.ino', 'w') as output:
+with open(fr'{script_directory}\script.txt', 'r') as scriptfile, open(fr'{script_directory}\code\code.ino', 'w') as output:
+    script = scriptfile.readlines()
     for line in script:
-        args = line.partition(' ')[2]
-        command = line.split()[0].lower()
+        (command, _, args) = line.partition(' ')
         match command:
             case 'layout':
-                keyboard_layout = args
+                keyboard_layout = args.strip()
             case _:
                 break
     output.write('#include <Keyboard.h>\n'
@@ -47,8 +47,7 @@ with open(fr'{script_directory}\script.txt', 'r') as script, open(fr'{script_dir
         if line == '':
             pass
         else:
-            args = line.partition(' ')[2]
-            command = line.split()[0].lower()
+            (command, _, args) = line.partition(' ')
             if args.startswith('"'):
                 args = args[1:args.rfind('"')]
             else:
