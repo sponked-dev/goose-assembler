@@ -25,7 +25,7 @@ Path(fr'{script_directory}\code').mkdir(exist_ok=True)
 with open(fr'{script_directory}\script.txt', 'r') as scriptfile, open(fr'{script_directory}\code\code.ino', 'w') as output:
     script = scriptfile.readlines()
     for line in script:
-        (command, _, args) = line.partition(' ')
+        (command, _, args) = line.strip().partition(' ')
         match command:
             case 'layout':
                 keyboard_layout = args.strip()
@@ -47,7 +47,7 @@ with open(fr'{script_directory}\script.txt', 'r') as scriptfile, open(fr'{script
         if line == '':
             pass
         else:
-            (command, _, args) = line.partition(' ')
+            (command, _, args) = line.strip().partition(' ')
             if args.startswith('"'):
                 args = args[1:args.rfind('"')]
             else:
